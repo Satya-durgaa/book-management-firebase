@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Firebase Book Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1>Book Manager</h1>
+      <p class="subtitle">Add a new book</p>
+      <form id="addBookForm">
+        <label>
+          Title
+          <input type="text" id="title" placeholder="Enter title" required />
+        </label>
+        <label>
+          Author
+          <input type="text" id="author" placeholder="Enter author" required />
+        </label>
+        <label>
+          Price
+          <input type="number" id="price" placeholder="Enter price" required min="0" step="0.01" />
+        </label>
+        <label>
+          Image URL
+          <input type="url" id="imageUrl" placeholder="Paste cover image URL" required />
+        </label>
+        <button type="submit" class="btn primary-btn">Add Book</button>
+      </form>
+      <div class="note">
+        <p><strong>Note:</strong> All data is stored in Firebase Firestore.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <h2>All Books</h2>
+        <p id="statusText">Listening for realtime updates...</p>
+      </header>
+
+      <section id="booksContainer" class="books-grid">
+        <!-- Cards will be rendered here by JavaScript -->
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for View Details -->
+  <div id="detailsModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <img id="modalImage" src="" alt="Book cover" class="modal-image" />
+      <h3 id="modalTitle"></h3>
+      <p><strong>Author:</strong> <span id="modalAuthor"></span></p>
+      <p><strong>Price:</strong> ₹<span id="modalPrice"></span></p>
+    </div>
+  </div>
+
+  <!-- Firebase + App JS -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
